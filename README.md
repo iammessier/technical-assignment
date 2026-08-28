@@ -59,6 +59,6 @@ chmod +x companies.sh (for one time only)
 1938 Darden Restaurants "Orlando
 
 #Assumptions/Limitations
-1. For quesiton 1 site uses Cloudflare/bot protection, so plain requests gets blocked — you switched to curl_cffi with impersonate="chrome" to work around it.
+1. For quesiton 1 site uses Cloudflare/bot protection, so plain requests gets blocked — you switched to curl_cffi with impersonate="chrome" to work around it. Also the site contains pagination but not included pagination logic for solution for now.
 2. For question 2 - Assumed species LIKE 'Acacia%' / 'Triticum%' correctly captures "Acacia" and "wheat" types.
 3. For question 3 - Assumes the CSV always has exactly the columns in this header order and csv fields have "," inside quotes.
