@@ -1,26 +1,29 @@
-#1. building search url from suer input
 import urllib.parse
+from curl_cffi import requests as cffi_requests
+from bs4 import BeautifulSoup
 
-search_term = input("Enter search term")
+search_term = input("Enter search term: ")
 encoded_term = urllib.parse.quote(search_term) # handles spaces to %20
 url = f"https://mdcomputers.in/?route=product/search&search={encoded_term}"
+headers = {
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36",
+    "Accept": "*/*",
+    "Accept-Language": "en-US,en;q=0.7",
+}
 
-#2. fetch the page for raw html
 
-import requests
 
-headers = {"User-Agent": "Mozilla/5.0"}
-response = requests.get(url, headers=headers, timeout=10)
+response = cffi_requests.get(url, headers=headers ,impersonate="chrome", timeout=10)
 response.raise_for_status()
 
-#3. parse and extract
-from bs4 import BeautifulSoup
 
 soup = BeautifulSoup(response.text, "html.parser")
 products = soup.find_all("div", class_="product-wrapper")
 
 if not products:
     print(f'No products found for {search_term}')
+
+count = 1
 for product in products:
 
    name_tag = product.find("h3", class_="product-entities-title")  # placeholder
@@ -35,3 +38,5 @@ for product in products:
            selling_price = price_container.get_text(strip=True)
    else:
        selling_price = "N/A"
+   print(f"{count}. {name} — {selling_price}")
+   count = count + 1
